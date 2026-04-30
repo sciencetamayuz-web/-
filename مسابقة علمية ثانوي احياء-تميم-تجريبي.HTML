@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسابقة علمية</title>
+<style>
+body { font-family: Arial; background:#f4f4f4; text-align:center; }
+.container { background:#fff; padding:20px; margin:50px auto; width:60%; border-radius:10px; box-shadow:0 0 10px #ccc; }
+button { display:block; margin:10px auto; padding:10px 20px; font-size:16px; cursor:pointer; }
+#timer { font-size:20px; color:red; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2 id="question">السؤال هنا</h2>
+<div id="answers"></div>
+<p id="timer">الوقت: 10</p>
+</div>
+
+<script>
+const quiz = [
+{q:"احد الاضطرابات الجينية التالية مرتبط بالجنس بالكروموسوم X؟", a:["الهيموفيليا","الدحدحة","الفينيل كيتونوريا"], correct:0},
+{q:"ما هو عدد الكروموسومات الجنسيةفي الإنسان؟", a:["23","2","46"], correct:1},
+{q:"ما هو الغاز المستخدم في البناء الضوئي؟", a:["الأكسجين","ثاني أكسيد الكربون","النيتروجين"], correct:1},
+{q:"ما هو عدد جزيئات الادينوزين ثلاثي الفوسفات الناتجة عن دورة كريبس في التنفس الخلوي؟", a:["36","2","4"], correct:1},
+{q:"تعتبر بعض  الزواحف بيوضة ولولدة؟", a:["التمساح","الثعابين","السلحفاة"], correct:1},
+];
+
+let index = 0;
+let score = 0;
+let time = 15;
+let timer;
+
+function loadQuestion(){
+    if(index >= quiz.length){
+        document.querySelector('.container').innerHTML = `
+        <h2>انتهت المسابقة 🎉</h2>
+        <p>درجتك: ${score}/${quiz.length}</p>
+        <h3>💪 استمر في التعلم، أنت قادر على التميز!</h3>
+        <h3>🌟 كل محاولة تقرّبك من النجاح</h3>
+        <h3>🚀 لا تتوقف، المستقبل بانتظارك</h3>
+        <hr>
+        <p style="margin-top:20px; font-size:14px; color:gray;">تم تصميم هذه المسابقة بواسطة الأستاذ تميم راجح خلف</p>
+        `;;
+        return;
+    }
+
+    time = 15;
+    document.getElementById("timer").innerText = "الوقت: " + time;
+
+    const q = quiz[index];
+    document.getElementById("question").innerText = q.q;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.a.forEach((ans,i)=>{
+        const btn = document.createElement("button");
+        btn.innerText = ans;
+        btn.onclick = ()=>checkAnswer(i);
+        answersDiv.appendChild(btn);
+    });
+
+    clearInterval(timer);
+    timer = setInterval(()=>{
+        time--;
+        document.getElementById("timer").innerText = "الوقت: " + time;
+        if(time === 0){
+            nextQuestion();
+        }
+    },1000);
+}
+
+function checkAnswer(i){
+    if(i === quiz[index].correct){
+        score++;
+    }
+    nextQuestion();
+}
+
+function nextQuestion(){
+    clearInterval(timer);
+    index++;
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
